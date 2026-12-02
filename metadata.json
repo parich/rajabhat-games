@@ -1,0 +1,6 @@
+{
+  "name": "47th Northeastern Rajabhat Games 2027 — RMU",
+  "description": "Official digital hub for the 47th Rajabhat University Northeastern Region Student Games 2027 hosted by Rajabhat Maha Sarakham University (RMU).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
