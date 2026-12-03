@@ -13,30 +13,30 @@ import type {
 } from '../types/games';
 
 export const GENERATED_ASSETS = {
-  mascot: '/assets/aistudio/S__10018843_88ef22be.jpg',
-  stadium: '/src/assets/images/rmu_main_stadium_1796121328137.jpg',
-  gymnasium: '/src/assets/images/rmu_indoor_gymnasium_1796121331157.jpg',
-  aquatics: '/src/assets/images/rmu_aquatics_center_1796121332433.jpg',
-  takraw: '/src/assets/images/sepak_takraw_action_1796121330581.jpg',
-  esports: '/src/assets/images/esports_arena_rmu_1796121332154.jpg',
+  mascot: '/assets/aistudio/mascot-pair-transparent.png',
+  stadium: '/src/assets/images/venue-rmu-main-stadium.jpg',
+  gymnasium: '/src/assets/images/venue-rmu-indoor-gymnasium.jpg',
+  aquatics: '/src/assets/images/venue-rmu-aquatics-center.jpg',
+  takraw: '/src/assets/images/sport-sepak-takraw-action.jpg',
+  esports: '/src/assets/images/venue-rmu-esports-arena.jpg',
 } as const;
 
 export const SPORT_MASCOT_ASSETS = {
-  taekwondo: '/assets/aistudio/_________56443c5c.png',
-  petanque: '/assets/aistudio/______7803c362.png',
-  'sepak-takraw': '/assets/aistudio/____________f5df9072.png',
-  futsal: '/assets/aistudio/_______3501d627.png',
-  tennis: '/assets/aistudio/_______1a08e910.png',
-  swimming: '/assets/aistudio/________747e1233.png',
-  'table-tennis': '/assets/aistudio/_____________9de558b0.png',
-  athletics: '/assets/aistudio/______3dde00e2.png',
-  badminton: '/assets/aistudio/__________2b66f074.png',
-  football: '/assets/aistudio/_______d232dc6a.png',
-  'muay-thai': '/assets/aistudio/_______5c47ba4b.png',
-  volleyball: '/assets/aistudio/___________b94f6692.png',
-  karate: '/assets/aistudio/_______881d25a9.png',
-  basketball: '/assets/aistudio/__________885d208a.png',
-  judo: '/assets/aistudio/_____77378184.png',
+  taekwondo: '/assets/aistudio/mascot-taekwondo.png',
+  petanque: '/assets/aistudio/mascot-petanque.png',
+  'sepak-takraw': '/assets/aistudio/mascot-sepak-takraw.png',
+  futsal: '/assets/aistudio/mascot-futsal.png',
+  tennis: '/assets/aistudio/mascot-tennis.png',
+  swimming: '/assets/aistudio/mascot-swimming.png',
+  'table-tennis': '/assets/aistudio/mascot-table-tennis.png',
+  athletics: '/assets/aistudio/mascot-athletics.png',
+  badminton: '/assets/aistudio/mascot-badminton.png',
+  football: '/assets/aistudio/mascot-football.png',
+  'muay-thai': '/assets/aistudio/mascot-muay-thai.png',
+  volleyball: '/assets/aistudio/mascot-volleyball.png',
+  karate: '/assets/aistudio/mascot-karate.png',
+  basketball: '/assets/aistudio/mascot-basketball.png',
+  judo: '/assets/aistudio/mascot-judo.png',
 } as const;
 
 // Opening Ceremony target date: 18 January 2027, 17:00 ICT (UTC+7)

@@ -141,30 +141,26 @@ export function OpeningCountdownPopup({ locale }: OpeningCountdownPopupProps) {
 
       {/* Fluent Acrylic Glass Card */}
       <div
-        className={`relative z-10 w-full max-w-[780px] max-h-[92dvh] overflow-y-auto rounded-[28px] border border-white/70 bg-white/92 shadow-[0_28px_80px_-20px_rgba(2,6,23,0.45)] backdrop-blur-2xl transition-all duration-200 dark:border-slate-700/70 dark:bg-[#0B1220]/90 ${
+        className={`relative z-10 flex max-h-[calc(100dvh-2rem)] w-full min-w-0 max-w-[960px] flex-col overflow-hidden rounded-[28px] border border-white/70 bg-white/92 shadow-[0_28px_80px_-20px_rgba(2,6,23,0.45)] backdrop-blur-2xl transition-all duration-200 sm:max-h-[calc(100dvh-3rem)] dark:border-slate-700/70 dark:bg-[#0B1220]/90 ${
           isClosing ? 'scale-95 opacity-0' : 'animate-fluent-dialog'
         }`}
       >
         {/* Top Olympic / RMU Identity Accent Bar */}
         <div
-          className="h-1.5 w-full bg-gradient-to-r from-[#065F46] via-[#0F766E] to-[#F59E0B]"
+          className="h-1.5 w-full shrink-0 bg-gradient-to-r from-[#065F46] via-[#0F766E] to-[#F59E0B]"
           aria-hidden="true"
         />
 
-        {/* Ambient Fluent Specular Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#0F766E]/10 blur-3xl dark:bg-[#0F766E]/20"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#F59E0B]/10 blur-3xl dark:bg-[#F59E0B]/15"
-        />
+        {/* Keep decorative overflow outside the scrollable content. */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[#0F766E]/10 blur-3xl dark:bg-[#0F766E]/20" />
+          <div className="absolute -bottom-24 -left-24 h-64 w-64 rounded-full bg-[#F59E0B]/10 blur-3xl dark:bg-[#F59E0B]/15" />
+        </div>
 
-        <div className="relative p-4 sm:p-8">
+        <div className="relative shrink-0 p-4 sm:p-6">
           {/* Header Row: Official Event Logo + Close Button */}
           <div className="flex items-start justify-between gap-4">
-            <div className="flex items-center gap-3.5">
+            <div className="flex min-w-0 items-center gap-3 sm:gap-3.5">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#065F46] text-white shadow-sm ring-1 ring-white/25">
                 <svg viewBox="0 0 40 40" className="h-8 w-8" aria-hidden="true" fill="none">
                   <path
@@ -185,7 +181,7 @@ export function OpeningCountdownPopup({ locale }: OpeningCountdownPopupProps) {
                   </text>
                 </svg>
               </div>
-              <div>
+              <div className="min-w-0 [overflow-wrap:anywhere]">
                 <p className="font-mono text-[11px] font-bold tracking-wider text-[#065F46] uppercase dark:text-[#34D399]">
                   RMU GAMES 47 · MAHA SARAKHAM 2027
                 </p>
@@ -201,16 +197,19 @@ export function OpeningCountdownPopup({ locale }: OpeningCountdownPopupProps) {
               type="button"
               onClick={() => dismissPopup(false)}
               aria-label={locale === 'th' ? 'ปิดหน้าต่างนับถอยหลัง' : 'Close countdown popup'}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white/70 text-slate-600 transition-colors hover:border-slate-300 hover:bg-white hover:text-slate-900 dark:border-slate-700/80 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-white/70 text-slate-600 transition-colors hover:border-slate-300 hover:bg-white hover:text-slate-900 dark:border-slate-700/80 dark:bg-slate-800/70 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
+        </div>
 
+        {/* One vertical scroll region; the header and close button stay visible. */}
+        <div className="opening-countdown-scroll relative min-h-0 overflow-x-hidden overflow-y-auto overscroll-contain px-4 pb-4 sm:px-6 sm:pb-6">
           {/* Main Content Split: Mascots Visual + Opening Countdown */}
-          <div className="mt-4 grid grid-cols-1 items-center gap-4 sm:mt-6 sm:gap-6 md:grid-cols-12">
+          <div className="grid min-w-0 grid-cols-1 items-center gap-4 sm:gap-6 md:grid-cols-12">
             {/* Mascot Showcase: อ้ายจาน & น้องทองกวาว */}
-            <div className="md:col-span-5">
+            <div className="order-2 min-w-0 md:order-1 md:col-span-5">
               <div className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 shadow-xs dark:border-slate-700/70 dark:bg-slate-900/90">
                 <div className="flex items-center justify-center bg-white px-4 py-2 sm:py-3">
                   <SafeImage
@@ -221,7 +220,7 @@ export function OpeningCountdownPopup({ locale }: OpeningCountdownPopupProps) {
                         : 'Official mascots Ai Jan and Nong Thongkwao welcoming guests to the 47th Opening Ceremony'
                     }
                     eager
-                    className="h-32 w-full object-contain sm:h-48 md:h-52"
+                    className="h-24 w-full min-w-0 object-contain sm:h-36 md:h-52"
                     fallbackTitle="อ้ายจาน & น้องทองกวาว"
                     fallbackSubtitle="RMU 2027"
                   />
@@ -250,7 +249,7 @@ export function OpeningCountdownPopup({ locale }: OpeningCountdownPopupProps) {
             </div>
 
             {/* Countdown Column */}
-            <div className="md:col-span-7">
+            <div className="order-1 min-w-0 [overflow-wrap:anywhere] md:order-2 md:col-span-7">
               <p className="text-xs font-semibold tracking-wide text-[#B45309] uppercase dark:text-[#F59E0B]">
                 {locale === 'th' ? 'พิธีเปิดการแข่งขันอย่างเป็นทางการ' : 'Official Opening Ceremony'}
               </p>
@@ -275,12 +274,12 @@ export function OpeningCountdownPopup({ locale }: OpeningCountdownPopupProps) {
 
               {/* Ceremony Date & Stadium Metadata */}
               <div className="mt-3.5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-slate-700 dark:text-slate-300">
-                <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5 text-[#065F46] dark:text-[#34D399]" aria-hidden="true" />
+                <span className="inline-flex min-w-0 items-center gap-1.5">
+                  <Calendar className="h-3.5 w-3.5 shrink-0 text-[#065F46] dark:text-[#34D399]" aria-hidden="true" />
                   <span>{locale === 'th' ? '18 มกราคม 2570 · 17:00 น.' : '18 Jan 2027 · 17:00 ICT'}</span>
                 </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-[#065F46] dark:text-[#34D399]" aria-hidden="true" />
+                <span className="inline-flex min-w-0 items-center gap-1.5">
+                  <MapPin className="h-3.5 w-3.5 shrink-0 text-[#065F46] dark:text-[#34D399]" aria-hidden="true" />
                   <span>{locale === 'th' ? 'สนามกีฬากลาง มรภ.มหาสารคาม' : 'RMU Central Stadium'}</span>
                 </span>
               </div>
@@ -297,7 +296,7 @@ export function OpeningCountdownPopup({ locale }: OpeningCountdownPopupProps) {
                 {units.map((unit) => (
                   <div
                     key={unit.label}
-                    className="flex flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-white/80 px-2 py-2.5 shadow-2xs backdrop-blur-md sm:py-3.5 dark:border-slate-700/70 dark:bg-slate-900/75"
+                    className="flex min-w-0 flex-col items-center justify-center rounded-2xl border border-slate-200/80 bg-white/80 px-1 py-2.5 shadow-2xs backdrop-blur-md sm:px-2 sm:py-3.5 dark:border-slate-700/70 dark:bg-slate-900/75"
                   >
                     <span className="font-mono text-2xl font-extrabold tracking-tight text-slate-900 tabular-nums sm:text-3xl dark:text-white">
                       {unit.value}
@@ -314,18 +313,18 @@ export function OpeningCountdownPopup({ locale }: OpeningCountdownPopupProps) {
                 <button
                   type="button"
                   onClick={() => dismissPopup(false)}
-                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#065F46] px-5 text-sm font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-[#0F766E] sm:flex-1 dark:bg-[#0F766E] dark:hover:bg-[#065F46]"
+                  className="inline-flex min-h-11 w-full min-w-0 items-center justify-center gap-2 rounded-xl bg-[#065F46] px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors duration-150 hover:bg-[#0F766E] sm:flex-1 dark:bg-[#0F766E] dark:hover:bg-[#065F46]"
                 >
                   <span>{locale === 'th' ? 'เข้าสู่เว็บไซต์' : 'Enter Website'}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => dismissPopup(true)}
-                  className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-300/90 bg-white/90 px-5 text-sm font-semibold text-slate-800 transition-colors duration-150 hover:border-[#065F46] hover:bg-white hover:text-[#065F46] sm:flex-1 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-100 dark:hover:border-[#F59E0B] dark:hover:text-[#F59E0B]"
+                  className="inline-flex min-h-11 w-full min-w-0 items-center justify-center gap-2 rounded-xl border border-slate-300/90 bg-white/90 px-4 py-2 text-sm font-semibold text-slate-800 transition-colors duration-150 hover:border-[#065F46] hover:bg-white hover:text-[#065F46] sm:flex-1 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-100 dark:hover:border-[#F59E0B] dark:hover:text-[#F59E0B]"
                 >
-                  <Calendar className="h-4 w-4" aria-hidden="true" />
+                  <Calendar className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span>{locale === 'th' ? 'ดูกำหนดการ' : 'View Schedule'}</span>
                 </button>
               </div>
@@ -341,7 +340,7 @@ export function OpeningCountdownPopup({ locale }: OpeningCountdownPopupProps) {
                     type="checkbox"
                     checked={dontShowAgain}
                     onChange={(event) => setDontShowAgain(event.target.checked)}
-                    className="h-4 w-4 cursor-pointer rounded border-slate-300 accent-[#065F46] focus:ring-2 focus:ring-[#0F766E]/40 dark:border-slate-600 dark:accent-[#F59E0B]"
+                    className="h-4 w-4 shrink-0 cursor-pointer rounded border-slate-300 accent-[#065F46] focus:ring-2 focus:ring-[#0F766E]/40 dark:border-slate-600 dark:accent-[#F59E0B]"
                   />
                   <span>
                     {locale === 'th'
