@@ -1,12 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  COUNTDOWN_POPUP_SUPPRESS_MS,
   computeCountdown,
   computeMedalStandings,
   filterLiveStreams,
   filterMatches,
   getMatchWinnerSide,
+  getNextCarouselIndex,
+  getVisibleCarouselItems,
   selectActiveStream,
+  shouldShowCountdownPopup,
   validateRegistrationForm,
   validateSupportForm,
 } from './gamesLogic';
@@ -21,29 +25,32 @@ const SAMPLE_UNIVERSITIES: University[] = [
   {
     code: 'RMU',
     name: { th: 'มหาวิทยาลัยราชภัฏมหาสารคาม', en: 'Rajabhat Maha Sarakham University' },
-    shortName: { th: 'มรภ.มหาสารคาม', en: 'RMU' },
+    shortName: { th: 'มรภ.มหาสารคาม', en: 'Mahasarakham' },
     province: { th: 'มหาสารคาม', en: 'Maha Sarakham' },
-    primaryColor: '#065F46',
-    accentColor: '#F59E0B',
+    primaryColor: '#FF0000',
+    accentColor: '#00A651',
+    website: 'https://www.rmu.ac.th',
     isHost: true,
     trend: 'up',
   },
   {
     code: 'UBRU',
     name: { th: 'มหาวิทยาลัยราชภัฏอุบลราชธานี', en: 'Ubon Ratchathani Rajabhat University' },
-    shortName: { th: 'มรภ.อุบลราชธานี', en: 'UBRU' },
+    shortName: { th: 'มรภ.อุบลราชธานี', en: 'Ubon Ratchathani' },
     province: { th: 'อุบลราชธานี', en: 'Ubon Ratchathani' },
-    primaryColor: '#B45309',
-    accentColor: '#FDE68A',
+    primaryColor: '#16A34A',
+    accentColor: '#A3A3A3',
+    website: 'https://www.ubru.ac.th',
     trend: 'same',
   },
   {
     code: 'UDRU',
     name: { th: 'มหาวิทยาลัยราชภัฏอุดรธานี', en: 'Udon Thani Rajabhat University' },
-    shortName: { th: 'มรภ.อุดรธานี', en: 'UDRU' },
+    shortName: { th: 'มรภ.อุดรธานี', en: 'Udon Thani' },
     province: { th: 'อุดรธานี', en: 'Udon Thani' },
-    primaryColor: '#1D4ED8',
-    accentColor: '#93C5FD',
+    primaryColor: '#2563EB',
+    accentColor: '#60A5FA',
+    website: 'https://www.udru.ac.th',
     trend: 'down',
   },
 ];
@@ -283,4 +290,47 @@ test('selectActiveStream selects requested channel or falls back to first LIVE c
   assert.equal(selectActiveStream(SAMPLE_STREAMS, 'missing-id')?.id, 'ch-live-1');
   assert.equal(selectActiveStream(SAMPLE_STREAMS, undefined)?.id, 'ch-live-1');
   assert.equal(selectActiveStream([], 'ch-live-1'), undefined);
+});
+
+test('getNextCarouselIndex wraps infinitely forward and backward', () => {
+  assert.equal(getNextCarouselIndex(0, 1, 6), 1);
+  assert.equal(getNextCarouselIndex(5, 1, 6), 0);
+  assert.equal(getNextCarouselIndex(0, -1, 6), 5);
+  assert.equal(getNextCarouselIndex(2, -5, 6), 3);
+  assert.equal(getNextCarouselIndex(0, 1, 0), 0);
+});
+
+test('getVisibleCarouselItems returns wrapped slice matching visibleCount', () => {
+  const list = ['AIS', 'KTB', 'TPBS', 'NT', 'PTT', 'CPALL'];
+  assert.deepEqual(getVisibleCarouselItems(list, 0, 3), ['AIS', 'KTB', 'TPBS']);
+  assert.deepEqual(getVisibleCarouselItems(list, 4, 3), ['PTT', 'CPALL', 'AIS']);
+  assert.deepEqual(getVisibleCarouselItems(list, 5, 2), ['CPALL', 'AIS']);
+  assert.deepEqual(getVisibleCarouselItems([], 0, 3), []);
+});
+
+test('shouldShowCountdownPopup enforces opening deadline and 4-hour dismissal suppression', () => {
+  const target = Date.UTC(2027, 0, 18, 10, 0, 0);
+  const beforeOpening = Date.UTC(2026, 11, 2, 10, 0, 0);
+
+  assert.equal(COUNTDOWN_POPUP_SUPPRESS_MS, 4 * 60 * 60 * 1000);
+
+  // First visit before opening -> show
+  assert.equal(shouldShowCountdownPopup(target, beforeOpening, null), true);
+
+  // Countdown == 0 or past opening -> never show
+  assert.equal(shouldShowCountdownPopup(target, target, null), false);
+  assert.equal(shouldShowCountdownPopup(target, target + 60_000, null), false);
+
+  // Dismissed within 4 hours -> hide
+  const dismissedOneHourAgo = beforeOpening - 60 * 60 * 1000;
+  const dismissedJustUnder4h = beforeOpening - (COUNTDOWN_POPUP_SUPPRESS_MS - 1000);
+  assert.equal(shouldShowCountdownPopup(target, beforeOpening, dismissedOneHourAgo), false);
+  assert.equal(shouldShowCountdownPopup(target, beforeOpening, dismissedJustUnder4h), false);
+
+  // Dismissed >= 4 hours ago while still before opening -> show again
+  const dismissedExactly4hAgo = beforeOpening - COUNTDOWN_POPUP_SUPPRESS_MS;
+  assert.equal(shouldShowCountdownPopup(target, beforeOpening, dismissedExactly4hAgo), true);
+
+  // Corrupted/NaN stored timestamp -> safely show before opening
+  assert.equal(shouldShowCountdownPopup(target, beforeOpening, Number.NaN), true);
 });

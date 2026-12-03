@@ -13,11 +13,11 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import type { Locale, MediaItem, SupportFormInput, University, Venue } from '../types/games';
-import { SPONSOR_TIERS } from '../data/gamesData';
+import { SPONSOR_PARTNERS } from '../data/gamesData';
 import { getCopy } from '../data/translations';
 import { validateSupportForm } from '../utils/gamesLogic';
 import { SafeImage } from './SafeImage';
-import { UniversityCrest } from './UniversityCrest';
+import { UniversitiesAndSponsorsSection } from './UniversitiesAndSponsorsSection';
 
 interface MediaSponsorsContactSectionProps {
   locale: Locale;
@@ -56,7 +56,6 @@ export function MediaSponsorsContactSection({
     mediaTab === 'all' ? mediaItems : mediaItems.filter((item) => item.type === mediaTab);
 
   const activeMapVenue = venues.find((v) => v.id === activeMapVenueId) ?? venues[0];
-  const hostUni = universities.find((u) => u.isHost) ?? universities[0];
 
   const handleSupportSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -184,126 +183,12 @@ export function MediaSponsorsContactSection({
         </div>
       </section>
 
-      {/* SECTION 12: SPONSORS & PARTNERS */}
-      <section
-        id="partners"
-        className="scroll-mt-20 border-b border-slate-200/80 bg-[#F8FAFC] py-16 dark:border-slate-800/80 dark:bg-[#090D16]"
-      >
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
-          <div className="max-w-2xl">
-            <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white">
-              {t.sponsors.heading}
-            </h2>
-            <p className="mt-2 text-base text-slate-600 dark:text-slate-400">
-              {t.sponsors.subheading}
-            </p>
-          </div>
-
-          <div className="mt-10 space-y-10">
-            {/* Tier 1: Host University */}
-            <div>
-              <h3 className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">
-                {t.sponsors.tierHost}
-              </h3>
-              <div className="mt-3 flex flex-wrap items-center gap-4 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#111827]">
-                <UniversityCrest university={hostUni} size="lg" />
-                <div>
-                  <p className="text-lg font-bold text-slate-900 dark:text-white">
-                    {hostUni.name[locale]}
-                  </p>
-                  <p className="text-sm text-slate-500 dark:text-slate-400">
-                    {locale === 'th'
-                      ? 'Rajabhat Maha Sarakham University (RMU) · เจ้าภาพหลักการแข่งขันครั้งที่ 47 ประจำปี 2570'
-                      : 'Official Host University · 47th Northeastern Region Student Games 2027'}
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Tier 2: 11 Northeastern Rajabhat Universities */}
-            <div>
-              <h3 className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">
-                {t.sponsors.tierUniversities}
-              </h3>
-              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-                {universities.map((uni) => (
-                  <div
-                    key={uni.code}
-                    className="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3.5 dark:border-slate-800 dark:bg-[#111827]"
-                  >
-                    <UniversityCrest university={uni} size="sm" />
-                    <div className="min-w-0">
-                      <p className="font-mono text-xs font-bold text-slate-900 dark:text-white">
-                        {uni.code}
-                      </p>
-                      <p className="truncate text-[11px] text-slate-500 dark:text-slate-400">
-                        {uni.province[locale]}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Tiers 3–5: Government, Official Sponsors, Media Partners */}
-            <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#111827]">
-                <h3 className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">
-                  {t.sponsors.tierGov}
-                </h3>
-                <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
-                  {SPONSOR_TIERS.government.map((org) => (
-                    <li key={org.code} className="flex items-center justify-between gap-3 py-3 text-sm">
-                      <span className="font-medium text-slate-800 dark:text-slate-200">
-                        {org[locale]}
-                      </span>
-                      <span className="font-mono text-xs font-semibold text-slate-400">
-                        {org.code}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#111827]">
-                <h3 className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">
-                  {t.sponsors.tierSponsors}
-                </h3>
-                <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
-                  {SPONSOR_TIERS.officialSponsors.map((org) => (
-                    <li key={org.code} className="flex items-center justify-between gap-3 py-3 text-sm">
-                      <span className="font-medium text-slate-800 dark:text-slate-200">
-                        {org[locale]}
-                      </span>
-                      <span className="font-mono text-xs font-semibold text-[#065F46] dark:text-[#F59E0B]">
-                        {org.code}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-[#111827]">
-                <h3 className="text-xs font-semibold tracking-wide text-slate-500 dark:text-slate-400">
-                  {t.sponsors.tierMedia}
-                </h3>
-                <ul className="mt-4 divide-y divide-slate-100 dark:divide-slate-800">
-                  {SPONSOR_TIERS.mediaPartners.map((org) => (
-                    <li key={org.code} className="flex items-center justify-between gap-3 py-3 text-sm">
-                      <span className="font-medium text-slate-800 dark:text-slate-200">
-                        {org[locale]}
-                      </span>
-                      <span className="font-mono text-xs font-semibold text-slate-400">
-                        {org.code}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* SECTION 12: PARTICIPATING UNIVERSITIES & SPONSORS CAROUSEL */}
+      <UniversitiesAndSponsorsSection
+        locale={locale}
+        universities={universities}
+        sponsors={SPONSOR_PARTNERS}
+      />
 
       {/* SECTION 13: CONTACT & SUPPORT CENTER */}
       <section

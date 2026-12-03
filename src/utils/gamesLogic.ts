@@ -231,3 +231,55 @@ export function selectActiveStream(
   }
   return streams.find((channel) => channel.status === 'LIVE') ?? streams[0];
 }
+
+export function getNextCarouselIndex(
+  currentIndex: number,
+  delta: number,
+  total: number
+): number {
+  if (total <= 0) return 0;
+  return ((currentIndex + delta) % total + total) % total;
+}
+
+export function getVisibleCarouselItems<T>(
+  items: T[],
+  startIndex: number,
+  visibleCount: number
+): T[] {
+  if (items.length === 0 || visibleCount <= 0) return [];
+  const count = Math.min(visibleCount, items.length);
+  const normalizedStart = getNextCarouselIndex(startIndex, 0, items.length);
+  const result: T[] = [];
+  for (let i = 0; i < count; i += 1) {
+    result.push(items[(normalizedStart + i) % items.length]);
+  }
+  return result;
+}
+
+export const COUNTDOWN_POPUP_STORAGE_KEY = 'rmu47_opening_countdown_dismissed_at';
+export const COUNTDOWN_POPUP_SUPPRESS_MS = 4 * 60 * 60 * 1000;
+
+export function shouldShowCountdownPopup(
+  targetMs: number,
+  nowMs: number,
+  dismissedAtMs: number | null | undefined,
+  suppressMs: number = COUNTDOWN_POPUP_SUPPRESS_MS
+): boolean {
+  // Never show if opening ceremony has reached 0 or already passed
+  if (!Number.isFinite(targetMs) || !Number.isFinite(nowMs) || nowMs >= targetMs) {
+    return false;
+  }
+
+  // Suppress for 4 hours when user opts out of seeing the popup again
+  if (
+    typeof dismissedAtMs === 'number' &&
+    Number.isFinite(dismissedAtMs) &&
+    dismissedAtMs > 0 &&
+    nowMs - dismissedAtMs >= 0 &&
+    nowMs - dismissedAtMs < suppressMs
+  ) {
+    return false;
+  }
+
+  return true;
+}

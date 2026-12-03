@@ -16,6 +16,7 @@ export interface University {
   province: BilingualText;
   primaryColor: string;
   accentColor: string;
+  website: string;
   isHost?: boolean;
   trend: RankTrend;
 }
@@ -163,4 +164,13 @@ export interface MascotRoleProfile {
   roleTitle: BilingualText;
   traits: BilingualText;
   mission: BilingualText;
+}
+
+export interface SponsorPartner {
+  id: 'ais' | 'ktb' | 'tpbs' | 'nt' | 'ptt' | 'cpall';
+  name: BilingualText;
+  shortName: string;
+  category: BilingualText;
+  description: BilingualText;
+  website: string;
 }

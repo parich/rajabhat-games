@@ -41,6 +41,7 @@ import {
   NewsReaderModal,
   RegistrationModal,
 } from './components/Modals';
+import { OpeningCountdownPopup } from './components/OpeningCountdownPopup';
 
 export default function App() {
   const [locale, setLocale] = useState<Locale>('th');
@@ -283,6 +284,8 @@ export default function App() {
         locale={locale}
         onClose={() => setActiveMedia(null)}
       />
+
+      <OpeningCountdownPopup locale={locale} />
     </div>
   );
 }
